@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,14 +9,23 @@
 <body>
     <h1>Магазин</h1>
     <hr>
+
+    <label for="categor">Категория:</label>
     <select id="categor" name="categor" required>
-        <option value="Одежда">Футболки</option>
-        <option value="Одежда">Штаны</option>
-        <option value="Одежда">Головные уборы</option>
-        <option value="Одежда">Обувь</option>
+        <option value="Все">Все</option>
+        <option value="Футболки">Футболки</option>
+        <option value="Штаны">Штаны</option>
+        <option value="Головные уборы">Головные уборы</option>
+        <option value="Обувь">Обувь</option>
     </select>
-    <p>Избранное</p><input type="checkbox"></input>
+
+    <label>
+        <input type="checkbox" id="only-favorites">
+        Только избранное
+    </label>
+
     <div id="main"></div>
-    <script src="main.html"></script>
+
+    <script type="module" src="main.js"></script>
 </body>
 </html>
