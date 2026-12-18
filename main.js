@@ -1,5 +1,6 @@
 import { cardss } from "./cards.js";
 
+const searchInput = document.querySelector("#search-input");
 const categorySelect = document.querySelector("#categor");
 const favoritesFilter = document.querySelector("#only-favorites");
 const container = document.querySelector("#main");
@@ -20,15 +21,17 @@ function saveFavorites(favoritesSet) {
 }
 
 function renderCards() {
+    const searchQuery = searchInput.value.trim().toLowerCase();
     const selectedCategory = categorySelect.value;
     const onlyFavorites = favoritesFilter.checked;
     const favorites = getFavorites();
 
     const filteredCards = cardss.filter((item) => {
+        const matchesName = item.name.toLowerCase().includes(searchQuery);
         const matchesCategory =
             selectedCategory === "Все" || item.category === selectedCategory;
         const matchesFavorites = !onlyFavorites || favorites.has(item.id);
-        return matchesCategory && matchesFavorites;
+        return matchesName && matchesCategory && matchesFavorites;
     });
 
     container.replaceChildren();
@@ -93,6 +96,7 @@ function renderCards() {
     container.append(fragment);
 }
 
+searchInput.addEventListener("input", renderCards);
 categorySelect.addEventListener("change", renderCards);
 favoritesFilter.addEventListener("change", renderCards);
 
