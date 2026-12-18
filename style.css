@@ -1,0 +1,13 @@
+#main{
+    height: 1000px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 5;
+    grid-template-rows: 10;
+    background-color: gray;
+}
+
+.class{
+    background-color: white;
+    border-radius: 20%;
+}
